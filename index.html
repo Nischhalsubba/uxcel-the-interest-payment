@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Interest Payment — A Tech Debt Improvement Strategy</title>
+<meta name="description" content="A 90-day and 12-month tech debt strategy for a B2B supply-chain platform. A walkthrough film and a 16-page strategy by Nischhal Raj Subba.">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+  :root {
+    --paper:#FAF8F2; --paper2:#F2ECE0; --ink:#151A1F; --muted:#56616B;
+    --rule:#D8D1C3; --navy:#123C54; --green:#1B5E4B; --amber:#A15C00; --red:#B42318; --blue:#0F62FE;
+    --ink2:#0C1217; --ink-muted:#A8B0B6; --ink-rule:#2B373F; --red-light:#FF8A7A;
+    --serif:'Source Serif 4', Georgia, 'Times New Roman', serif;
+    --sans:'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+    --mono:'IBM Plex Mono', ui-monospace, monospace;
+  }
+  * { box-sizing:border-box; }
+  html,body { margin:0; padding:0; }
+  body { background:var(--ink2); color:var(--paper); font-family:var(--sans); -webkit-font-smoothing:antialiased; }
+  a { color:inherit; }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 32px; }
+
+  .topbar { display:flex; justify-content:space-between; gap:24px; align-items:center; padding:22px 0; border-bottom:1px solid var(--ink-rule); font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-muted); }
+  .topbar strong { color:var(--paper); font-weight:500; }
+
+  .hero { display:grid; grid-template-columns:1.35fr .9fr; gap:56px; align-items:end; padding:74px 0 58px; border-bottom:1px solid var(--ink-rule); }
+  .kicker { font-family:var(--mono); font-size:12px; letter-spacing:.13em; text-transform:uppercase; color:var(--red-light); margin-bottom:24px; }
+  h1 { font-family:var(--serif); font-weight:600; font-size:clamp(58px,8.8vw,112px); line-height:.9; letter-spacing:-.03em; margin:0; }
+  .hero__sub { font-family:var(--serif); font-size:clamp(20px,2.2vw,28px); line-height:1.25; color:#D7DADF; max-width:640px; margin:28px 0 0; }
+  .hero__meta { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; margin-top:34px; font-family:var(--mono); font-size:11px; letter-spacing:.07em; text-transform:uppercase; color:var(--ink-muted); }
+  .pill { display:inline-flex; align-items:center; gap:8px; border:1px solid var(--ink-rule); padding:9px 12px; color:var(--paper); }
+  .pill::before { content:''; width:6px; height:6px; background:var(--red-light); }
+
+  .statement { background:var(--paper); color:var(--ink); padding:34px 34px 28px; align-self:stretch; display:flex; flex-direction:column; justify-content:space-between; min-height:340px; }
+  .statement__label { font-family:var(--mono); font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+  .statement__title { font-family:var(--serif); font-size:32px; line-height:1.05; margin:18px 0 24px; max-width:330px; }
+  .stat { display:flex; align-items:baseline; justify-content:space-between; gap:18px; border-top:1px solid var(--rule); padding:15px 0; }
+  .stat__l { font-size:14px; line-height:1.3; max-width:190px; color:var(--ink); }
+  .stat__v { font-family:var(--serif); font-size:42px; font-weight:600; line-height:.9; white-space:nowrap; }
+  .stat__v small { font-family:var(--mono); font-size:11px; font-weight:400; color:var(--muted); margin-left:2px; }
+  .stat__v--red { color:var(--red); }
+  .statement__foot { border-top:1px solid var(--ink); margin-top:8px; padding-top:14px; font-family:var(--mono); font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+
+  .section { padding:56px 0 0; }
+  .section__head { display:flex; justify-content:space-between; align-items:baseline; gap:24px; margin-bottom:20px; }
+  .section__head .label { font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--red-light); }
+  .section__head .note { font-family:var(--mono); font-size:11px; letter-spacing:.07em; text-transform:uppercase; color:var(--ink-muted); }
+
+  .video-frame { background:#000; border:1px solid var(--ink-rule); position:relative; }
+  .video-frame video { display:block; width:100%; height:auto; aspect-ratio:16/9; background:#0D1318; }
+  .video-caption { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px 24px; padding:14px 0 0; font-family:var(--mono); font-size:11px; line-height:1.5; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-muted); }
+  .video-caption strong { color:var(--paper); font-weight:500; }
+
+  .project { display:grid; grid-template-columns:1fr 1fr; gap:56px; padding:64px 0 72px; border-top:1px solid var(--ink-rule); margin-top:56px; }
+  .project h2 { font-family:var(--serif); font-size:36px; line-height:1.05; letter-spacing:-.01em; margin:0 0 18px; max-width:440px; }
+  .project p { font-size:15px; line-height:1.6; color:#D7DADF; max-width:500px; margin:0 0 14px; }
+  .project p strong { color:var(--paper); font-weight:600; }
+  .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:26px; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:9px; min-height:46px; padding:0 20px; font-family:var(--sans); font-size:14px; font-weight:600; text-decoration:none; border:1px solid var(--ink-rule); color:var(--paper); transition:background .15s,color .15s,border-color .15s; }
+  .btn:hover, .btn:focus-visible { background:var(--paper); color:var(--ink); border-color:var(--paper); outline:none; }
+  .btn--primary { background:var(--red-light); border-color:var(--red-light); color:var(--ink); }
+  .btn--primary:hover, .btn--primary:focus-visible { background:var(--paper); border-color:var(--paper); }
+
+  .points { display:grid; gap:0; border-top:1px solid var(--ink-rule); margin-top:4px; }
+  .point { display:grid; grid-template-columns:38px 1fr; gap:18px; padding:18px 0; border-bottom:1px solid var(--ink-rule); }
+  .point__n { font-family:var(--mono); font-size:11px; color:var(--red-light); letter-spacing:.05em; padding-top:3px; }
+  .point__h { font-family:var(--serif); font-size:20px; line-height:1.15; font-weight:600; margin-bottom:5px; }
+  .point__b { font-size:13px; line-height:1.5; color:var(--ink-muted); max-width:420px; }
+
+  footer { display:flex; justify-content:space-between; gap:24px; align-items:baseline; border-top:1px solid var(--ink-rule); padding:26px 0 38px; font-family:var(--mono); font-size:10px; line-height:1.5; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-muted); }
+  footer strong { color:var(--paper); font-weight:500; }
+
+  @media (max-width: 900px) {
+    .wrap { padding:0 20px; }
+    .hero { grid-template-columns:1fr; gap:34px; padding:48px 0 40px; }
+    .statement { min-height:0; }
+    .project { grid-template-columns:1fr; gap:34px; padding:44px 0 48px; margin-top:44px; }
+    .topbar { font-size:10px; }
+    .topbar span:last-child { display:none; }
+    footer { flex-direction:column; gap:10px; }
+    .section__head { flex-direction:column; gap:6px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .btn { transition:none; } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <header class="topbar">
+    <span><strong>The Interest Payment</strong> · Uxcel Brief 951</span>
+    <span>Advanced · 2h · 750 PX</span>
+    <span>Nischhal Raj Subba · January 2027</span>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="kicker">A technical debt strategy</div>
+      <h1>The<br>Interest<br>Payment</h1>
+      <p class="hero__sub">A 90-day and 12-month plan to protect <strong>18% of ARR</strong> without stalling the quarter.</p>
+      <div class="hero__meta">
+        <span class="pill">Walkthrough · 48.6 seconds</span>
+        <span class="pill">16-page PDF</span>
+        <span>B2B supply-chain SaaS</span>
+      </div>
+    </div>
+    <aside class="statement" aria-label="Statement of interest">
+      <div>
+        <div class="statement__label">Statement of interest · what the debt costs now</div>
+        <div class="statement__title">We are already paying for the debt. We just aren’t reducing it.</div>
+        <div class="stat"><div class="stat__l">of engineering time goes to workarounds and bugs</div><div class="stat__v stat__v--red">45<small>%</small></div></div>
+        <div class="stat"><div class="stat__l">of ARR exposed to reliability-driven churn</div><div class="stat__v stat__v--red">18<small>%</small></div></div>
+        <div class="stat"><div class="stat__l">engineering velocity, six months</div><div class="stat__v">−40<small>%</small></div></div>
+      </div>
+      <div class="statement__foot">Brief anchors · every number is sourced or labelled</div>
+    </aside>
+  </section>
+
+  <section class="section" aria-labelledby="walkthrough-title">
+    <div class="section__head">
+      <div class="label" id="walkthrough-title">Walkthrough film</div>
+      <div class="note">Silent · 1080p · 48.6s</div>
+    </div>
+    <div class="video-frame">
+      <video controls preload="none" playsinline poster="assets/walkthrough-poster.png" width="1920" height="1080">
+        <source src="assets/the-interest-payment-walkthrough.mp4" type="video/mp4">
+        Your browser cannot play the video. <a href="assets/the-interest-payment-walkthrough.mp4">Download the MP4</a>.
+      </video>
+    </div>
+    <div class="video-caption">
+      <span><strong>From the memo to the gates in 12 scenes.</strong></span>
+      <span>No voiceover. No stock footage. The actual deck.</span>
+    </div>
+  </section>
+
+  <section class="project" aria-labelledby="project-title">
+    <div>
+      <div class="kicker">The full strategy</div>
+      <h2 id="project-title">Fix the interest. Protect the principal.</h2>
+      <p>The brief gives a supply-chain platform with velocity down 40%, 45% of engineering time lost to workarounds and bugs, NPS down 12 points, 18% of ARR exposed — and a CTO who wants debt fixed while sales needs Q4 features.</p>
+      <p>The answer is a <strong>two-track programme</strong>: redirect 20% of capacity from the 45% already lost to reactive work, fix the three areas behind 80% of bugs, and protect the feature capacity the quarter depends on.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="assets/the-interest-payment.pdf" target="_blank" rel="noopener">Open the 16-page PDF</a>
+        <a class="btn" href="assets/the-interest-payment.pdf" download>Download PDF</a>
+      </div>
+    </div>
+    <div class="points">
+      <div class="point">
+        <div class="point__n">01</div>
+        <div><div class="point__h">The order</div><div class="point__b">1 Data sync and integration reliability · 2 Performance and scalability · 3 UI consistency. The other 20% of bugs goes into a register with an owner.</div></div>
+      </div>
+      <div class="point">
+        <div class="point__n">02</div>
+        <div><div class="point__h">The balance</div><div class="point__b">The 20% is not added on top. It is carved from the workaround time already being spent: 55% feature / 20% planned debt / 25% reactive at month 6.</div></div>
+      </div>
+      <div class="point">
+        <div class="point__n">03</div>
+        <div><div class="point__h">The proof</div><div class="point__b">Baselines in week 1, stop gates at day 45 and day 90, a 12-week roadmap, named owners, and a decision log.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span><strong>Nischhal Raj Subba</strong> · Product strategy</span>
+    <span>Built on IBM Carbon’s grid, type tokens and data-viz palette</span>
+    <span>Uxcel Brief 951 · January 2027</span>
+  </footer>
+</main>
+
+</body>
+</html>
